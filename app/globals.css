@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 30% 99%;
+  --foreground: 224 40% 10%;
+  --card: 0 0% 100%;
+  --card-foreground: 224 40% 10%;
+  --primary: 221 83% 53%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 220 20% 96%;
+  --secondary-foreground: 223 35% 20%;
+  --muted: 220 20% 96%;
+  --muted-foreground: 220 10% 42%;
+  --border: 220 18% 90%;
+  --input: 220 18% 90%;
+  --ring: 221 83% 53%;
+}
+
+* {
+  @apply border-border;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.06), transparent 45%),
+    radial-gradient(circle at 80% 0%, rgba(15, 23, 42, 0.04), transparent 32%);
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(37, 99, 235, 0.16);
+  color: hsl(var(--foreground));
+}
+
+@layer components {
+  .container-shell {
+    @apply mx-auto w-full max-w-6xl px-5 md:px-8;
+  }
+
+  .section-spacing {
+    @apply py-16 md:py-24;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+}
